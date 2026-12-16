@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veridian Industries - Employee Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="portal-body">
+
+<div class="portal-banner">
+  <div class="portal-banner-inner">
+    <b>Veridian Industries</b>
+    <span>Employee Self-Service</span>
+  </div>
+</div>
+
+<div class="portal-wrap">
+  <header class="portal-head">
+    <span class="portal-brand">Employee Portal</span>
+    <span class="portal-tag">internal use only</span>
+  </header>
+
+  <main class="portal-card">
+    <h1 class="portal-title">Sign In</h1>
+    <p class="portal-sub">Enter the username and password issued by IT. If you forgot your password call the helpdesk on ext. 4400.</p>
+
+    <form id="loginForm" autocomplete="off" novalidate>
+      <label class="portal-field">
+        <span>Username</span>
+        <input type="text" id="pUser" name="username" placeholder="j.doe" spellcheck="false" autocomplete="off">
+      </label>
+      <label class="portal-field">
+        <span>Password</span>
+        <input type="password" id="pPass" name="password" placeholder="" autocomplete="off">
+      </label>
+      <button type="submit" id="pBtn" class="portal-btn">Log in</button>
+    </form>
+
+    <p class="portal-help"><a href="#" onclick="return false;">Forgot password?</a> &nbsp;|&nbsp; <a href="#" onclick="return false;">IT helpdesk</a></p>
+
+    <div id="pError" class="portal-box error" hidden>
+      <strong>Login failed.</strong>
+      <span>The username or password is incorrect.</span>
+    </div>
+
+    <div id="pLocked" class="portal-box locked" hidden>
+      <strong>Account locked</strong>
+      <span>Too many failed attempts. Contact IT (ext. 4400) to unlock this account.</span>
+    </div>
+
+    <div id="pDecoy" class="portal-box decoy" hidden>
+      <strong>Welcome, administrator.</strong>
+      <span>You now have access to the internal tools below.</span>
+    </div>
+  </main>
+
+  <section id="pPanel" class="portal-panel" hidden>
+    <header class="panel-head">
+      <h2>Admin tools</h2>
+      <span class="panel-badge">admin</span>
+    </header>
+    <p class="panel-sub">Restricted. Do not share these files outside the company.</p>
+    <div class="panel-grid">
+      <button class="decoy-btn" data-decoy="db">Export database</button>
+      <button class="decoy-btn" data-decoy="api">Show API keys</button>
+      <button class="decoy-btn" data-decoy="ssh">SSH logins</button>
+    </div>
+    <pre id="pOutput" class="decoy-out" hidden></pre>
+  </section>
+
+  <footer class="portal-foot">
+    &copy; 2019 Veridian Industries &nbsp;|&nbsp; v2.4.1 &nbsp;|&nbsp; Best viewed in Chrome
+  </footer>
+</div>
+
+<script src="portal.js"></script>
+</body>
+</html>

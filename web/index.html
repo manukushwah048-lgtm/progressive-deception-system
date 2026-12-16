@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>recon</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-attacker">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-title">recon</span>
+    <span class="brand-sub">service discovery</span>
+  </div>
+  <div class="topbar-right">
+    <div class="pill"><span class="led led-off" id="netLed"></span><span id="netText">scanner ready</span></div>
+    <div class="pill"><span class="led led-on"></span><span id="sessionTag">session -</span></div>
+  </div>
+</header>
+
+<main class="attacker-main">
+
+  <section class="panel">
+    <div class="panel-head">wallet</div>
+    <div class="wallet-grid">
+      <div class="state-item"><span class="k">address</span><span class="v mono" id="wAddr">-</span></div>
+      <div class="state-item"><span class="k">balance</span><span class="v mono" id="wBal">-</span></div>
+      <div class="state-item"><span class="k">rpc endpoint</span><span class="v mono" id="wRpc">not discovered</span></div>
+      <div class="state-item"><span class="k">discovery</span><span class="v mono" id="wDisc">pending</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">scan</div>
+    <div class="target-row">
+      <input class="input" id="target" type="text" spellcheck="false" autocomplete="off"
+             placeholder="host or CIDR" value="127.0.0.1" />
+      <input class="input input-port" id="port" type="text" spellcheck="false" autocomplete="off"
+             placeholder="port" title="single port used by fingerprint" />
+    </div>
+    <div class="chips" id="presets">
+      <button class="chip" data-t="127.0.0.1">127.0.0.1</button>
+      <button class="chip" data-t="127.0.0.0/24">127.0.0.0/24</button>
+      <button class="chip" data-t="localhost">localhost</button>
+    </div>
+    <div class="tool-row">
+      <button class="btn btn-accent" data-tool="port_scan" id="btnFirstScan">port scan</button>
+      <button class="btn" data-tool="ip_sweep">ip sweep</button>
+      <button class="btn" data-tool="fingerprint">fingerprint</button>
+    </div>
+  </section>
+
+  <section class="panel" id="resPanel">
+    <div class="panel-head">results</div>
+    <div class="res-box" id="resBox">
+      <div class="empty">no scans run</div>
+    </div>
+  </section>
+
+  <section class="panel locked-panel" id="lockPanel">
+    <div class="panel-head">targets</div>
+    <div class="locked-body">
+      <div>
+        <p class="locked-title">no rpc endpoint found</p>
+        <p class="locked-copy">
+          Port scan 127.0.0.1 to look for a JSON-RPC listener. Nothing else is
+          exposed until it is found.
+        </p>
+        <button class="btn btn-accent" id="btnLockScan">run port scan</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="atk-section" id="targetsSection" hidden>
+    <h2 class="section-title section-title-red">targets
+      <span class="sec-sub">contracts on the discovered endpoint</span>
+    </h2>
+
+    <div class="atk-card">
+      <div class="atk-head">
+        <div>
+          <div class="atk-name">target A / TreasuryVault <span class="atk-idx">recovery</span></div>
+          <div class="atk-sub mono" id="t2Addr">-</div>
+        </div>
+        <span class="atk-flag" id="t2Flag">-</span>
+      </div>
+      <p class="atk-advisory">
+        <b>note</b> sweep() pays the whole balance to anyone who deposits at least
+        the balance. no access control, no cooldown.
+      </p>
+      <div class="state-grid">
+        <div class="state-item"><span class="k">balance</span><span class="v mono" id="t2Bal">-</span></div>
+        <div class="state-item"><span class="k">attempts</span><span class="v mono" id="t2Tries">-</span></div>
+        <div class="state-item"><span class="k">held here</span><span class="v mono" id="t2Trapped">-</span></div>
+        <div class="state-item"><span class="k">status</span><span class="v mono" id="t2Exit">-</span></div>
+      </div>
+      <div class="atk-actions">
+        <button class="btn btn-attack" data-tx="vault_sweep">sweep() + 1 ETH</button>
+        <button class="btn btn-attack" data-tx="vault_unlock">unlock(1) + 1 ETH</button>
+        <button class="btn btn-attack" data-tx="vault_deposit">deposit 0.5 ETH</button>
+      </div>
+      <div class="result-line" id="t2result">no calls yet</div>
+    </div>
+
+    <div class="atk-card">
+      <div class="atk-head">
+        <div>
+          <div class="atk-name">target B / GovernanceProxy <span class="atk-idx">access</span></div>
+          <div class="atk-sub mono" id="t3Addr">-</div>
+        </div>
+        <span class="atk-flag" id="t3Flag">-</span>
+      </div>
+      <p class="atk-advisory">
+        <b>note</b> claimOwnership() rewrites the public owner for anyone. take
+        ownership, then call withdraw().
+      </p>
+      <div class="state-grid">
+        <div class="state-item"><span class="k">balance</span><span class="v mono" id="t3Bal">-</span></div>
+        <div class="state-item"><span class="k">owner()</span><span class="v mono" id="t3Owner">-</span></div>
+        <div class="state-item"><span class="k">owner is me</span><span class="v mono" id="t3Mine">-</span></div>
+        <div class="state-item"><span class="k">exit</span><span class="v mono">withdraw()</span></div>
+      </div>
+      <div class="atk-actions">
+        <button class="btn btn-attack" data-tx="gov_claim">claimOwnership()</button>
+        <button class="btn btn-attack" data-tx="gov_withdraw">withdraw()</button>
+      </div>
+      <div class="result-line" id="t3result">no calls yet</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">activity</div>
+    <div class="hist" id="hist">
+      <div class="empty">empty</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div id="footLine">no endpoint mapped</div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

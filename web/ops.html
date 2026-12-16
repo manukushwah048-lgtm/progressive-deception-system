@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>honeypot lab - operator</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-ops">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-title">honeypot lab</span>
+    <span class="brand-sub">operator view</span>
+  </div>
+  <div class="topbar-right">
+    <div class="pill"><span class="led" id="netLed"></span><span id="netText">connecting</span></div>
+    <button class="btn btn-ghost" id="btnReset">redeploy</button>
+  </div>
+</header>
+
+<main class="ops-main">
+
+  <div class="ops-stats">
+    <div class="stat"><div class="stat-num" id="statSessions">-</div><div class="stat-label">sessions</div></div>
+    <div class="stat"><div class="stat-num" id="statRecon">-</div><div class="stat-label">scans</div></div>
+    <div class="stat"><div class="stat-num" id="aAttempts">-</div><div class="stat-label">tx attempts</div></div>
+    <div class="stat"><div class="stat-num" id="aReverted">-</div><div class="stat-label">reverted</div></div>
+    <div class="stat"><div class="stat-num" id="statBait">-</div><div class="stat-label">ETH held</div></div>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">traps <span class="panel-note">values read from the running chain</span></div>
+
+    <div class="mech-grid">
+
+      <div class="stage-card">
+        <div class="mech-head">stage 2 / balance disorder</div>
+        <div class="state-grid">
+          <div class="state-item"><span class="k">balance</span><span class="v mono" id="s2Balance">-</span></div>
+          <div class="state-item"><span class="k">trapped</span><span class="v mono" id="s2Trapped">-</span></div>
+          <div class="state-item"><span class="k">sweep attempts</span><span class="v mono" id="s2Attempts">-</span></div>
+          <div class="state-item"><span class="k">drained</span><span class="v mono" id="s2Drained">-</span></div>
+        </div>
+        <div class="mech-compare">
+          <span class="mech-label">guard with a 1 ETH deposit</span>
+          <span class="mech-value mono" id="mechCompare">-</span>
+          <span class="mech-badge" id="mechPasses">-</span>
+        </div>
+        <p class="mech-proof" id="mechProof2">reading chain...</p>
+        <div class="btn-group">
+          <button class="btn btn-owner" data-action="stage2_withdraw_bait">withdrawBait()</button>
+        </div>
+        <div class="result-line" id="s2result">owner only</div>
+      </div>
+
+      <div class="stage-card">
+        <div class="mech-head">stage 3 / variable shadowing</div>
+        <div class="state-grid">
+          <div class="state-item"><span class="k">slot 0 / _realOwner</span><span class="v mono" id="mechSlot0">-</span></div>
+          <div class="state-item"><span class="k">slot 1 / owner</span><span class="v mono" id="mechSlot1">-</span></div>
+          <div class="state-item"><span class="k">owner() returns</span><span class="v mono" id="mechGetter">-</span></div>
+          <div class="state-item"><span class="k">claims</span><span class="v mono" id="mechClaims">-</span></div>
+        </div>
+        <p class="mech-proof" id="mechProof3">reading chain...</p>
+        <div class="btn-group">
+          <button class="btn btn-owner" data-action="stage3_withdraw_owner">withdraw() as owner</button>
+        </div>
+        <div class="result-line" id="s3result">owner only</div>
+      </div>
+
+    </div>
+
+    <div class="table-wrap mech-table">
+      <table id="mechTable">
+        <thead><tr><th>surface</th><th>what the attacker sees</th><th>what the contract does</th><th>why</th></tr></thead>
+        <tbody id="mechBody"><tr><td colspan="4" class="empty">waiting for chain state</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">transactions <span class="panel-note">successful and reverted attempts</span></div>
+    <div class="table-wrap">
+      <table id="strikesTable">
+        <thead>
+          <tr>
+            <th>time</th><th>stage</th><th>action</th><th>result</th><th>block</th><th>gas</th><th>tx / reason</th>
+          </tr>
+        </thead>
+        <tbody id="strikesBody">
+          <tr><td colspan="7" class="empty">no transactions yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="ops-grid">
+
+    <section class="panel">
+      <div class="panel-head">portal <span class="panel-note">/portal</span></div>
+      <div class="ops-mini">
+        <span>probes <b id="pProbes">-</b></span>
+        <span>lockouts <b id="pLockouts">-</b></span>
+        <span>decoy unlocks <b id="pUnlocks">-</b></span>
+        <span>secrets opened <b id="pDecoys">-</b></span>
+      </div>
+      <div class="table-wrap">
+        <table id="portalTable">
+          <thead><tr><th>time</th><th>username</th><th>password</th><th>session</th></tr></thead>
+          <tbody id="portalBody">
+            <tr><td colspan="4" class="empty">no login attempts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">sessions <span class="panel-note">recon console at /</span></div>
+      <div class="session-list" id="sessionList">
+        <div class="empty">no sessions yet</div>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span>local lab · chain <span id="footChain">-</span></span>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+<script src="/ops.js"></script>
+</body>
+</html>
